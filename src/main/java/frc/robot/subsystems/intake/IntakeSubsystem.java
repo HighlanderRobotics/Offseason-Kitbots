@@ -17,6 +17,9 @@ public class IntakeSubsystem extends SubsystemBase {
   public Command setVoltagesCommand(DoubleSupplier value) {
     return this.idle();
   }
+  public Command intake(DoubleSupplier value) {
+    return this.idle();
+  }
   public Command stopIntake() {
     return this.idle();
   }
