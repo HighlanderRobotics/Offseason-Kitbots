@@ -20,8 +20,6 @@ import static edu.wpi.first.units.Units.Rotations;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
 
 public class IndexerIOSim extends IndexerIO {
-  /** Creates a new IndexerIOSim. */
-  protected TalonFX indexerMotor;
   // TODO: add a config variable for the motor ids in IndexerSubsystem instead of
   //  hardcoding it
 
@@ -30,14 +28,16 @@ public class IndexerIOSim extends IndexerIO {
   private double simLoopPeriod = 0.002;
   private Notifier notifier;
   private double lastSimTime = 0.0;
+
   public IndexerIOSim(int INDEXER_MOTOR_ID, CANBus canbus) {
     super(INDEXER_MOTOR_ID, canbus);
 
     physicsSimIndexer =
       new DCMotorSim(
-            LinearSystemId.createDCMotorSystem(DCMotor.getKrakenX60Foc(1), 0, 0),
+            LinearSystemId.createDCMotorSystem(DCMotor.getKrakenX60Foc(1), 0.01, IndexerSubsystem.GEAR_RATIO),
             // Fix the gear ratio and meter thing
             DCMotor.getKrakenX60Foc(1));
+
     indexerFxSimState = indexerMotor.getSimState();
     
     indexerFxSimState.setMotorType(MotorType.KrakenX60);
@@ -53,9 +53,9 @@ public class IndexerIOSim extends IndexerIO {
             physicsSimIndexer.setInputVoltage(indexerFxSimState.getMotorVoltage());
             physicsSimIndexer.update(deltaTime);
             indexerFxSimState.setRawRotorPosition(
-                  physicsSimIndexer.getAngularPosition().in(Rotations) * 0); // add gear ratio
+                  physicsSimIndexer.getAngularPosition().in(Rotations) * IndexerSubsystem.GEAR_RATIO); // add gear ratio
               indexerFxSimState.setRotorVelocity(
-                  physicsSimIndexer.getAngularVelocity().in(RotationsPerSecond) * 0); // add gear ratio
+                  physicsSimIndexer.getAngularVelocity().in(RotationsPerSecond) * IndexerSubsystem.GEAR_RATIO); // add gear ratio
           });
 
 

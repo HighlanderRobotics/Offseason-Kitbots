@@ -18,6 +18,7 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Robot;
 
 public class IndexerSubsystem extends SubsystemBase {
+  public static final double GEAR_RATIO = 42.0 / 16.0;
   /** Creates a new IndexerSubsystem. */
   public static TalonFXConfiguration getIndexerConfig(){
     TalonFXConfiguration config = new TalonFXConfiguration();
