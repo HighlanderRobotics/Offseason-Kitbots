@@ -30,16 +30,17 @@ public class Robot extends LoggedRobot {
   public enum RobotMode {
     REAL, SIM, REPLAY;
   }
+  CANBus canBus = new CANBus("*");
+  private FlywheelSubsystem flywheel = new FlywheelSubsystem(canBus);
+  private IndexerSubsystem indexer = new IndexerSubsystem(canBus);
+  private SwerveSubsystem swerve = new SwerveSubsystem(canBus);
 
   public static final RobotMode ROBOT_MODE = Robot.isReal() ? RobotMode.REAL : RobotMode.SIM;
 
   private CANBus canbus = new CANBus("*");
 
-  private SwerveSubsystem swerve = new SwerveSubsystem(canbus);
-  private IndexerSubsystem indexer = new IndexerSubsystem(canbus);
 
-
-  private CommandXboxControllerSubsystem driver = new CommandXboxControllerSubsystem(0);
+  private CommandXboxControllerSubsystem controller = new CommandXboxControllerSubsystem(0);
 
   public Robot() {
 
@@ -57,30 +58,39 @@ public class Robot extends LoggedRobot {
       Logger.addDataReceiver(new NT4Publisher());
     }
 
-    Logger.start(); // Start logging! No more data receivers, replay sources, or metadata values may be added.
+  Logger.start(); // Start logging! No more data receivers, replay sources, or metadata values may be added.
+  flywheel.setDefaultCommand(flywheel.stopFlywheel());
+  indexer.setDefaultCommand(indexer.stopIndexer());
 
-  // controller.a().whileTrue(flywheel.runAtVoltage(() -> 10.0)); // todo: get controller layour from bora
-  indexer.setDefaultCommand(
-    indexer
-      .setVoltageCommand(() -> 0.0)
-  );
+  // // controller.a().whileTrue(flywheel.runAtVoltage(() -> 10.0)); // todo: get controller layour from bora
+  controller.a().whileTrue(Commands.parallel(flywheel.runAtVoltage(() -> -5.0), indexer.setVoltageCommand(() -> -5.0)));
+  controller.leftTrigger().whileTrue(Commands.parallel( // intake
+    flywheel.intake(),
+    indexer.sendToHopper()
+  ));
+  controller.rightTrigger().whileTrue(Commands.parallel(
+    indexer.sendtoFlywheel(),
+    flywheel.shoot()
+  ));
+  // controller.getl
+
   swerve.setDefaultCommand(
         swerve
             .driveOpenLoopFieldRelative(
                 () ->
                     new ChassisSpeeds(
-                            modifyJoystick(driver.getLeftY())
+                            modifyJoystick(controller.getLeftY())
                                 * SwerveSubsystem.SWERVE_CONSTANTS.getMaxLinearSpeed(),
-                            modifyJoystick(driver.getLeftX())
+                            modifyJoystick(controller.getLeftX())
                                 * SwerveSubsystem.SWERVE_CONSTANTS.getMaxLinearSpeed(),
-                            modifyJoystick(driver.getRightX())
+                            modifyJoystick(controller.getRightX())
                                 * SwerveSubsystem.SWERVE_CONSTANTS.getMaxAngularSpeed())
                         .times(-1))
             .withName("Teleop drive"));
 
-  driver
+  controller
         .rightStick()
-        .and(driver.leftStick())
+        .and(controller.leftStick())
         .onTrue(Commands.runOnce(() -> swerve.headingReset(Rotation2d.kZero)));
 }
 
