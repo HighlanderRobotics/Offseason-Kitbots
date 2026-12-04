@@ -40,21 +40,27 @@ public class Robot extends LoggedRobot {
 
   private CANBus canbus = new CANBus("*");
 
-  private CommandXboxControllerSubsystem controller = new CommandXboxControllerSubsystem(0);
+  private SwerveSubsystem swerve = new SwerveSubsystem(canbus);
+  private IndexerSubsystem indexer = new IndexerSubsystem(canbus);
+
+
+  private CommandXboxControllerSubsystem driver = new CommandXboxControllerSubsystem(0);
 
   public Robot() {
 
     Logger.recordMetadata("ProjectName", "John Kitbot"); // props to simon for the beutiful name
 
-  if (isReal()) {
-      Logger.addDataReceiver(new WPILOGWriter()); // Log to a USB stick ("/U/logs")
-      Logger.addDataReceiver(new NT4Publisher()); // Publish data to NetworkTables
-  } else {
-      setUseTiming(false); // Run as fast as possible
-      String logPath = LogFileUtil.findReplayLog(); // Pull the replay log from AdvantageScope (or prompt the user)
-      Logger.setReplaySource(new WPILOGReader(logPath)); // Read replay log
-      Logger.addDataReceiver(new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim"))); // Save outputs to a new log
-  }
+    if (ROBOT_MODE == RobotMode.REAL) {
+        Logger.addDataReceiver(new WPILOGWriter()); // Log to a USB stick ("/U/logs")
+        Logger.addDataReceiver(new NT4Publisher()); // Publish data to NetworkTables
+    } else if (ROBOT_MODE == RobotMode.REPLAY) {
+        setUseTiming(false); // Run as fast as possible
+        String logPath = LogFileUtil.findReplayLog(); // Pull the replay log from AdvantageScope (or prompt the user)
+        Logger.setReplaySource(new WPILOGReader(logPath)); // Read replay log
+        Logger.addDataReceiver(new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim"))); // Save outputs to a new log
+    } else {
+      Logger.addDataReceiver(new NT4Publisher());
+    }
 
   Logger.start(); // Start logging! No more data receivers, replay sources, or metadata values may be added.
   flywheel.setDefaultCommand(flywheel.stopFlywheel());
