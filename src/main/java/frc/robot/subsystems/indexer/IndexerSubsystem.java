@@ -18,6 +18,12 @@ public class IndexerSubsystem extends SubsystemBase {
   public Command setVoltageCommand(DoubleSupplier voltage) {
     return this.idle();
   }
+  public Command sendToHopper(DoubleSupplier voltage) {
+    return this.idle();
+  }
+  public Command sendtoFlywheel(DoubleSupplier voltage) {
+    return this.idle();
+  }
   public Command stopIndexer() {
     return this.idle();
   };

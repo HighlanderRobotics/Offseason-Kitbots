@@ -54,8 +54,17 @@ public class Robot extends LoggedRobot {
   indexer.setDefaultCommand(indexer.stopIndexer());
   intake.setDefaultCommand(intake.stopIntake());
 
-  controller.a().whileTrue(flywheel.runAtVoltage(() -> 10.0)); // todo: get controller layour from bora
-  controller.b().whileTrue(Commands.parallel(flywheel.runAtVoltage(() -> -5.0), indexer.setVoltageCommand(() -> -5.0), indexer.setVoltageCommand(() -> -5.0)));
+  // controller.a().whileTrue(flywheel.runAtVoltage(() -> 10.0)); // todo: get controller layour from bora
+  controller.a().whileTrue(Commands.parallel(flywheel.runAtVoltage(() -> -5.0), indexer.setVoltageCommand(() -> -5.0), indexer.setVoltageCommand(() -> -5.0)));
+  controller.leftTrigger().whileTrue(Commands.parallel( // intake
+    intake.intake(() -> 5.0),
+    indexer.sendToHopper(() -> 5.0)
+  ));
+  controller.rightTrigger().whileTrue(Commands.parallel(
+    indexer.sendtoFlywheel(() -> 5.0),
+    flywheel.runAtVoltage(() -> 5.0)
+  ));
+  // controller.getl
 }
 
   @Override
