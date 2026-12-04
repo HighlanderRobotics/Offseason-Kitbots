@@ -7,7 +7,8 @@ package frc.robot.subsystems.indexer;
 import java.util.function.DoubleSupplier;
 
 import org.littletonrobotics.junction.Logger;
-
+// intake: run flywheel at 5v, run indexer at 5 volts
+// shoot: run indexer at -5v, run flywheel at 5v
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.InvertedValue;
@@ -58,10 +59,19 @@ public class IndexerSubsystem extends SubsystemBase {
   public Command stopIndexer() {
     return this.run(() -> io.setVoltage(0));
   }
+
+  public Command sendToHopper() {
+    return setVoltageCommand(() -> 5.0);
+  }
+
+  public Command sendtoFlywheel() {
+    return setVoltageCommand(() -> -5.0);
+  }
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
     io.updateInputs(inputs);
     Logger.processInputs("Indexer", inputs);
   }
+  
 }

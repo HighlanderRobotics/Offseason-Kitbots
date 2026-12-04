@@ -36,6 +36,12 @@ public class FlywheelSubsystem extends SubsystemBase {
   public Command stopFlywheel() {
     return this.run(() -> io.setVoltage(0.0));
   }
+  public Command intake() {
+    return runAtVelocity(() -> 5.0);
+  }
+  public Command shoot() {
+    return runAtVelocity(() -> 30.0);
+  }
 
   @Override
   public void periodic() {

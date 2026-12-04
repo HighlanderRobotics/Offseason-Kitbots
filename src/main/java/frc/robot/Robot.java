@@ -32,7 +32,6 @@ public class Robot extends LoggedRobot {
   }
   CANBus canBus = new CANBus("*");
   private FlywheelSubsystem flywheel = new FlywheelSubsystem(canBus);
-  private IntakeSubsystem intake = new IntakeSubsystem(canBus);
   private IndexerSubsystem indexer = new IndexerSubsystem(canBus);
   private SwerveSubsystem swerve = new SwerveSubsystem(canBus);
 
@@ -40,11 +39,8 @@ public class Robot extends LoggedRobot {
 
   private CANBus canbus = new CANBus("*");
 
-  private SwerveSubsystem swerve = new SwerveSubsystem(canbus);
-  private IndexerSubsystem indexer = new IndexerSubsystem(canbus);
 
-
-  private CommandXboxControllerSubsystem driver = new CommandXboxControllerSubsystem(0);
+  private CommandXboxControllerSubsystem controller = new CommandXboxControllerSubsystem(0);
 
   public Robot() {
 
@@ -65,17 +61,16 @@ public class Robot extends LoggedRobot {
   Logger.start(); // Start logging! No more data receivers, replay sources, or metadata values may be added.
   flywheel.setDefaultCommand(flywheel.stopFlywheel());
   indexer.setDefaultCommand(indexer.stopIndexer());
-  intake.setDefaultCommand(intake.stopIntake());
 
   // // controller.a().whileTrue(flywheel.runAtVoltage(() -> 10.0)); // todo: get controller layour from bora
   controller.a().whileTrue(Commands.parallel(flywheel.runAtVoltage(() -> -5.0), indexer.setVoltageCommand(() -> -5.0), indexer.setVoltageCommand(() -> -5.0)));
   controller.leftTrigger().whileTrue(Commands.parallel( // intake
-    intake.intake(() -> 5.0),
-    indexer.sendToHopper(() -> 5.0)
+    flywheel.intake(),
+    indexer.sendToHopper()
   ));
   controller.rightTrigger().whileTrue(Commands.parallel(
-    indexer.sendtoFlywheel(() -> 5.0),
-    flywheel.runAtVoltage(() -> 5.0)
+    indexer.sendtoFlywheel(),
+    flywheel.shoot()
   ));
   // controller.getl
 
