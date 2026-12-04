@@ -40,9 +40,7 @@ public class Robot extends LoggedRobot {
 
   private CANBus canbus = new CANBus("*");
 
-  private SwerveSubsystem swerve = new SwerveSubsystem(canbus);
-
-  private CommandXboxControllerSubsystem driver = new CommandXboxControllerSubsystem(0);
+  private CommandXboxControllerSubsystem controller = new CommandXboxControllerSubsystem(0);
 
   public Robot() {
 
@@ -80,18 +78,18 @@ public class Robot extends LoggedRobot {
             .driveOpenLoopFieldRelative(
                 () ->
                     new ChassisSpeeds(
-                            modifyJoystick(driver.getLeftY())
+                            modifyJoystick(controller.getLeftY())
                                 * SwerveSubsystem.SWERVE_CONSTANTS.getMaxLinearSpeed(),
-                            modifyJoystick(driver.getLeftX())
+                            modifyJoystick(controller.getLeftX())
                                 * SwerveSubsystem.SWERVE_CONSTANTS.getMaxLinearSpeed(),
-                            modifyJoystick(driver.getRightX())
+                            modifyJoystick(controller.getRightX())
                                 * SwerveSubsystem.SWERVE_CONSTANTS.getMaxAngularSpeed())
                         .times(-1))
             .withName("Teleop drive"));
 
-  driver
+  controller
         .rightStick()
-        .and(driver.leftStick())
+        .and(controller.leftStick())
         .onTrue(Commands.runOnce(() -> swerve.headingReset(Rotation2d.kZero)));
 }
 
