@@ -17,3 +17,7 @@ Back right module constants - 3
 Back right drive motor - 6
 Back right turning motor - 7
 Back right encoder CAN ID - 3
+
+flywheel leader - 8
+flywheel follower - 10
+indexer - 9
