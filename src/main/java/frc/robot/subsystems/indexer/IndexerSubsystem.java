@@ -47,7 +47,7 @@ public class IndexerSubsystem extends SubsystemBase {
   IndexerIO io;
   IndexerIOInputsAutoLogged inputs = new IndexerIOInputsAutoLogged();
 
-  public static final int INDEXER_MOTOR_ID = 11;
+  public static final int INDEXER_MOTOR_ID = 9;
   
   public IndexerSubsystem(CANBus canbus) {
     this.io = Robot.isReal() ? new IndexerIO(INDEXER_MOTOR_ID, canbus) : new IndexerIOSim(INDEXER_MOTOR_ID, canbus);
