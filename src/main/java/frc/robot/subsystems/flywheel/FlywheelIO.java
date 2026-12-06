@@ -59,8 +59,8 @@ public class FlywheelIO {
   private double velocitySetpointRotPerSecond = Double.NaN; // used for logging
 
   public FlywheelIO(CANBus canBus) {
-    leader = new TalonFX(0, canBus); // todo: get actual device id
-    follower = new TalonFX(1, canBus); // todo: get actual device id
+    leader = new TalonFX(8, canBus);
+    follower = new TalonFX(10, canBus); // todo: get actual device id
     leader.getConfigurator().apply(FlywheelSubsystem.getFlywheelConfig());
     velocity = leader.getVelocity();
     voltage = leader.getMotorVoltage();
