@@ -4,6 +4,8 @@
 
 package frc.robot.subsystems.flywheel;
 
+import static edu.wpi.first.units.Units.Volts;
+
 import java.util.function.DoubleSupplier;
 
 import org.littletonrobotics.junction.Logger;
@@ -13,8 +15,14 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Config;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Mechanism;
 import frc.robot.Robot;
 import org.littletonrobotics.junction.Logger;
 
@@ -25,6 +33,16 @@ public class FlywheelSubsystem extends SubsystemBase {
   public FlywheelSubsystem(CANBus canBus) {
     io = new FlywheelIO(canBus);
   }
+
+  private SysIdRoutine flywheelSysId = new SysIdRoutine(
+    new Config(
+      // null = default
+      null, // ramprate
+      null, // stepvoltage
+      null, // timeout
+      (state) -> Logger.recordOutput("Flywheel/SysId State", state.toString())),
+    new Mechanism((voltage) -> io.setVoltage(voltage.in(Volts)), null, null)
+  );
 
   public Command runAtVelocity(DoubleSupplier velocity) {
     return this.run(() -> io.setVelocitySetpoint(velocity.getAsDouble()));
@@ -73,5 +91,34 @@ public class FlywheelSubsystem extends SubsystemBase {
     config.Slot0.kV = 0.0;
 
     return config;
+  }
+
+  public Command flywheelSysId() {
+    return Commands.sequence( // we have to wait to stop for F and r on quasi, and F on dynamic
+      flywheelSysId.quasistatic(Direction.kForward),
+      Commands.waitUntil(() -> MathUtil.isNear(
+        0.0,
+        flywheelInputs.velocityRotPerSec,
+        1.0
+      )),
+      flywheelSysId.quasistatic(Direction.kReverse),
+      Commands.waitUntil(() -> MathUtil.isNear(
+        0.0,
+        flywheelInputs.velocityRotPerSec,
+        1.0
+      )),
+      flywheelSysId.dynamic(Direction.kForward),
+      Commands.waitUntil(() -> MathUtil.isNear(
+        0.0,
+        flywheelInputs.velocityRotPerSec,
+        1.0
+      )),
+      flywheelSysId.dynamic(Direction.kReverse),
+      Commands.waitUntil(() -> MathUtil.isNear(
+        0.0,
+        flywheelInputs.velocityRotPerSec,
+        1.0
+      ))
+    );
   }
 }

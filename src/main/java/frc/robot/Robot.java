@@ -62,17 +62,26 @@ public class Robot extends LoggedRobot {
   flywheel.setDefaultCommand(flywheel.stopFlywheel());
   indexer.setDefaultCommand(indexer.stopIndexer());
 
-  // // controller.a().whileTrue(flywheel.runAtVoltage(() -> 10.0)); // todo: get controller layour from bora
+  // controller.a().whileTrue(flywheel.runAtVoltage(() -> 10.0)); // todo: get controller layour from bora
+  
+  // triggers
+
+  // unjam
   controller.a().whileTrue(Commands.parallel(flywheel.runAtVoltage(() -> -5.0), indexer.setVoltageCommand(() -> -5.0)));
+  // intake
   controller.leftTrigger().whileTrue(Commands.parallel( // intake
     flywheel.intake(),
     indexer.sendToHopper()
   ));
+  // shoot
   controller.rightTrigger().whileTrue(Commands.parallel(
     indexer.sendtoFlywheel(),
     flywheel.shoot()
   ));
-  // controller.getl
+  // indexer sysid
+  controller.x().onTrue(indexer.indexerSysId());
+  // flywheel sysid
+  controller.b().onTrue(flywheel.flywheelSysId());
 
   swerve.setDefaultCommand(
         swerve
