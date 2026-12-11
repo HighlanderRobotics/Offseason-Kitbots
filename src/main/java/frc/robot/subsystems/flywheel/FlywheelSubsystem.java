@@ -13,9 +13,12 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Robot;
+import frc.robot.subsystems.indexer.IndexerIO;
+
 import org.littletonrobotics.junction.Logger;
 
 public class FlywheelSubsystem extends SubsystemBase {
@@ -41,6 +44,9 @@ public class FlywheelSubsystem extends SubsystemBase {
   }
   public Command shoot() {
     return runAtVelocity(() -> 30.0);
+  }
+  public boolean isAtSetpoint() {
+    return MathUtil.isNear(io.getSetpointRotPerSecond(), flywheelInputs.velocityRotPerSec, 5.0);
   }
 
   @Override
