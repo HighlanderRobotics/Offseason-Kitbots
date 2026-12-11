@@ -83,12 +83,12 @@ public class FlywheelSubsystem extends SubsystemBase {
     config.CurrentLimits.SupplyCurrentLimitEnable = true;
 
     // todo: get actual values sometime
-    config.Slot0.kA = 0.0;
+    config.Slot0.kA = 0.0039888;
     config.Slot0.kD = 0.0;
     config.Slot0.kI = 0.0;
     config.Slot0.kP = 0.0;
-    config.Slot0.kS = 0.0;
-    config.Slot0.kV = 0.0;
+    config.Slot0.kS = 0.11125;
+    config.Slot0.kV = 0.11647;
 
     return config;
   }
