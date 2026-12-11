@@ -72,6 +72,11 @@ public class IndexerSubsystem extends SubsystemBase {
   public Command setVoltageCommand(DoubleSupplier voltage) {
       return this.run(() -> io.setVoltage(voltage.getAsDouble()));
   }
+  public Command setVoltageWithWeightCommand(DoubleSupplier voltage,DoubleSupplier time) {
+    this.run(() -> io.setVoltage(voltage.getAsDouble()));
+
+    return this.run(() -> io.setVoltage(voltage.getAsDouble()));
+}
   public Command stopIndexer() {
     return this.run(() -> io.setVoltage(0));
   }

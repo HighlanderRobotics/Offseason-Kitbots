@@ -24,6 +24,8 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Config;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Mechanism;
 import frc.robot.Robot;
+import frc.robot.subsystems.indexer.IndexerIO;
+
 import org.littletonrobotics.junction.Logger;
 
 public class FlywheelSubsystem extends SubsystemBase {
@@ -59,6 +61,9 @@ public class FlywheelSubsystem extends SubsystemBase {
   }
   public Command shoot() {
     return runAtVelocity(() -> 65.0);
+  }
+  public boolean isAtSetpoint() {
+    return MathUtil.isNear(io.getSetpointRotPerSecond(), flywheelInputs.velocityRotPerSec, 5.0);
   }
 
   @Override
