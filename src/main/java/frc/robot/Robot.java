@@ -60,6 +60,7 @@ public class Robot extends LoggedRobot {
 
   Logger.start(); // Start logging! No more data receivers, replay sources, or metadata values may be added.
   flywheel.setDefaultCommand(flywheel.stopFlywheel());
+
   indexer.setDefaultCommand(indexer.stopIndexer());
 
   // controller.a().whileTrue(flywheel.runAtVoltage(() -> 10.0)); // todo: get controller layour from bora
@@ -73,15 +74,16 @@ public class Robot extends LoggedRobot {
     flywheel.intake(),
     indexer.sendToHopper()
   ));
-  // shoot
-  controller.rightTrigger().whileTrue(Commands.parallel(
-    indexer.sendtoFlywheel(),
-    flywheel.shoot()
-  ));
-  // indexer sysid
-  // controller.x().whileTrue(indexer.indexerSysId());
-  // // flywheel sysid
-  // controller.b().whileTrue(flywheel.flywheelSysId());
+  controller.rightTrigger().whileTrue(
+    Commands.sequence(
+      flywheel.shoot().until(flywheel::isAtSetpoint),
+      Commands.parallel(
+        indexer.sendtoFlywheel(),
+        flywheel.shoot()
+      )
+    )
+  );
+  // controller.getl
 
   swerve.setDefaultCommand(
         swerve
@@ -94,7 +96,8 @@ public class Robot extends LoggedRobot {
                                 * SwerveSubsystem.SWERVE_CONSTANTS.getMaxLinearSpeed(),
                             modifyJoystick(controller.getRightX())
                                 * SwerveSubsystem.SWERVE_CONSTANTS.getMaxAngularSpeed())
-                        .times(-1))
+                        .times(-1)
+                      .times(0.2))
             .withName("Teleop drive"));
 
   controller

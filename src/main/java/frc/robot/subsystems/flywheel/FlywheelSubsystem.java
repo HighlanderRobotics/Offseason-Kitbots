@@ -24,6 +24,8 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Config;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Mechanism;
 import frc.robot.Robot;
+import frc.robot.subsystems.indexer.IndexerIO;
+
 import org.littletonrobotics.junction.Logger;
 
 public class FlywheelSubsystem extends SubsystemBase {
@@ -55,10 +57,13 @@ public class FlywheelSubsystem extends SubsystemBase {
     return this.run(() -> io.setVoltage(0.0));
   }
   public Command intake() {
-    return runAtVelocity(() -> 5.0);
+    return runAtVelocity(() -> 20.0);
   }
   public Command shoot() {
-    return runAtVelocity(() -> 30.0);
+    return runAtVelocity(() -> 65.0);
+  }
+  public boolean isAtSetpoint() {
+    return MathUtil.isNear(io.getSetpointRotPerSecond(), flywheelInputs.velocityRotPerSec, 5.0);
   }
 
   @Override
@@ -83,12 +88,14 @@ public class FlywheelSubsystem extends SubsystemBase {
     config.CurrentLimits.SupplyCurrentLimitEnable = true;
 
     // todo: get actual values sometime
-    config.Slot0.kA = 0.0;
+    config.Slot0.kA = 0.0039888;
     config.Slot0.kD = 0.0;
     config.Slot0.kI = 0.0;
     config.Slot0.kP = 0.0;
-    config.Slot0.kS = 0.0;
-    config.Slot0.kV = 0.0;
+    config.Slot0.kS = 0.11125;
+    config.Slot0.kV = 0.11647;
+
+    config.MotionMagic.MotionMagicAcceleration = 100.0;
 
     return config;
   }

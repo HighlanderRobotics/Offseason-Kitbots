@@ -41,13 +41,12 @@ public class IndexerSubsystem extends SubsystemBase {
     config.CurrentLimits.SupplyCurrentLimit = 30.0; // Idk if its good its in amps
     config.CurrentLimits.SupplyCurrentLimitEnable = true;
 
-    // TODO: add PID values
-    config.Slot0.kA = 0.0;
+    config.Slot0.kA = 0.0032696;
     config.Slot0.kP = 0.0;
     config.Slot0.kI = 0.0;
     config.Slot0.kD = 0.0;
-    config.Slot0.kS = 0.0;
-    config.Slot0.kV = 0.0;
+    config.Slot0.kS = 0.24203;
+    config.Slot0.kV = 0.12377;
     
     return config;
   }
@@ -73,6 +72,11 @@ public class IndexerSubsystem extends SubsystemBase {
   public Command setVoltageCommand(DoubleSupplier voltage) {
       return this.run(() -> io.setVoltage(voltage.getAsDouble()));
   }
+  public Command setVoltageWithWeightCommand(DoubleSupplier voltage,DoubleSupplier time) {
+    this.run(() -> io.setVoltage(voltage.getAsDouble()));
+
+    return this.run(() -> io.setVoltage(voltage.getAsDouble()));
+}
   public Command stopIndexer() {
     return this.run(() -> io.setVoltage(0));
   }
