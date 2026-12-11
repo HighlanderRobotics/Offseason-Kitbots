@@ -4,6 +4,8 @@
 
 package frc.robot.subsystems.indexer;
 
+import static edu.wpi.first.units.Units.Volts;
+
 import java.util.function.DoubleSupplier;
 
 import org.littletonrobotics.junction.Logger;
@@ -15,7 +17,12 @@ import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Config;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Mechanism;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 import frc.robot.Robot;
 
 public class IndexerSubsystem extends SubsystemBase {
@@ -47,6 +54,16 @@ public class IndexerSubsystem extends SubsystemBase {
   IndexerIO io;
   IndexerIOInputsAutoLogged inputs = new IndexerIOInputsAutoLogged();
 
+  private SysIdRoutine indexerSysId = new SysIdRoutine(
+    new Config(
+      // null = default values
+      null, // ramprate
+      null, // step voltage
+      null, // timeout
+      (state) -> Logger.recordOutput("Indexer/SysID State", state.toString())), // lambda takes in the state
+    new Mechanism((volts) -> io.setVoltage(volts.in(Volts)), null, this) // takes in volts
+  );
+
   public static final int INDEXER_MOTOR_ID = 9;
   
   public IndexerSubsystem(CANBus canbus) {
@@ -67,6 +84,16 @@ public class IndexerSubsystem extends SubsystemBase {
   public Command sendtoFlywheel() {
     return setVoltageCommand(() -> -5.0);
   }
+
+  public Command indexerSysId() {
+    return Commands.sequence(
+      indexerSysId.quasistatic(Direction.kForward), // forward
+      indexerSysId.quasistatic(Direction.kReverse), // backwards
+      indexerSysId.dynamic(Direction.kForward), // constant forward
+      indexerSysId.dynamic(Direction.kReverse) // constant backward
+    );
+  }
+
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
