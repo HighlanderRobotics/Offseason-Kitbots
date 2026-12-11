@@ -41,7 +41,7 @@ public class FlywheelSubsystem extends SubsystemBase {
       null, // stepvoltage
       null, // timeout
       (state) -> Logger.recordOutput("Flywheel/SysId State", state.toString())),
-    new Mechanism((voltage) -> io.setVoltage(voltage.in(Volts)), null, null)
+    new Mechanism((voltage) -> io.setVoltage(voltage.in(Volts)), null, this)
   );
 
   public Command runAtVelocity(DoubleSupplier velocity) {
