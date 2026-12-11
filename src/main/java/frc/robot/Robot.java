@@ -79,9 +79,9 @@ public class Robot extends LoggedRobot {
     flywheel.shoot()
   ));
   // indexer sysid
-  controller.x().whileTrue(indexer.indexerSysId());
-  // flywheel sysid
-  controller.b().whileTrue(flywheel.flywheelSysId());
+  // controller.x().whileTrue(indexer.indexerSysId());
+  // // flywheel sysid
+  // controller.b().whileTrue(flywheel.flywheelSysId());
 
   swerve.setDefaultCommand(
         swerve
