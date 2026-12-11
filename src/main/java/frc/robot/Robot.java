@@ -94,7 +94,8 @@ public class Robot extends LoggedRobot {
                                 * SwerveSubsystem.SWERVE_CONSTANTS.getMaxLinearSpeed(),
                             modifyJoystick(controller.getRightX())
                                 * SwerveSubsystem.SWERVE_CONSTANTS.getMaxAngularSpeed())
-                        .times(-1))
+                        .times(-1)
+                      .times(0.2))
             .withName("Teleop drive"));
 
   controller

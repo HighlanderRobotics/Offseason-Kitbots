@@ -55,10 +55,10 @@ public class FlywheelSubsystem extends SubsystemBase {
     return this.run(() -> io.setVoltage(0.0));
   }
   public Command intake() {
-    return runAtVelocity(() -> 5.0);
+    return runAtVelocity(() -> 20.0);
   }
   public Command shoot() {
-    return runAtVelocity(() -> 30.0);
+    return runAtVelocity(() -> 65.0);
   }
 
   @Override
@@ -89,6 +89,8 @@ public class FlywheelSubsystem extends SubsystemBase {
     config.Slot0.kP = 0.0;
     config.Slot0.kS = 0.11125;
     config.Slot0.kV = 0.11647;
+
+    config.MotionMagic.MotionMagicAcceleration = 100.0;
 
     return config;
   }
