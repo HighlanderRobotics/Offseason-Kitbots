@@ -69,6 +69,10 @@ public class IndexerSubsystem extends SubsystemBase {
     this.io = Robot.isReal() ? new IndexerIO(INDEXER_MOTOR_ID, canbus) : new IndexerIOSim(INDEXER_MOTOR_ID, canbus);
   }
 
+  public Command setVelocityCommand(DoubleSupplier velocity) {
+    return this.run(() -> io.setVelocitySetpoint(velocity.getAsDouble()));
+  }
+
   public Command setVoltageCommand(DoubleSupplier voltage) {
       return this.run(() -> io.setVoltage(voltage.getAsDouble()));
   }
@@ -82,11 +86,11 @@ public class IndexerSubsystem extends SubsystemBase {
   }
 
   public Command sendToHopper() {
-    return setVoltageCommand(() -> 5.0);
+    return setVelocityCommand(() -> 30.0);
   }
 
   public Command sendtoFlywheel() {
-    return setVoltageCommand(() -> -5.0);
+    return setVelocityCommand(() -> -30.0);
   }
 
   public Command indexerSysId() {

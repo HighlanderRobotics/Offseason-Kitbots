@@ -69,6 +69,9 @@ public class IndexerIO {
   public void setVoltage(double voltage) {
     indexerMotor.setControl(voltageOut.withOutput(voltage));
   }
+  public void setVelocitySetpoint(double velocity) {
+    indexerMotor.setControl(voltageOut.withOutput(velocity));
+  }
   public void updateInputs(IndexerIOInputs inputs) {
     BaseStatusSignal.refreshAll(
       indexerAngularVelocityRotationsPerSec, indexerPositionRotations,indexerStatorCurrent,indexerSupplyCurrent,indexerVoltage,indexerTemp
