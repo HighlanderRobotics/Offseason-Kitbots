@@ -95,7 +95,7 @@ public class IndexerSubsystem extends SubsystemBase {
   }
 
   public double isDipping() {
-    if(!MathUtil.isNear(io.getSetpointRotPerSecond(), inputs.indexerAngularVelocityRotationsPerSec, 5.0)){
+    if(!MathUtil.isNear(io.getSetpointRotPerSecond(), inputs.indexerAngularVelocityRotationsPerSec, 5.0) && io.getSetpointRotPerSecond()==-30){
       return io.getSetpointRotPerSecond();
     }
     return 0.0;
