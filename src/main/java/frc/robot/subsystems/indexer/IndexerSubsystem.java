@@ -8,6 +8,7 @@ import static edu.wpi.first.units.Units.Volts;
 
 import java.util.function.DoubleSupplier;
 
+import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 // intake: run flywheel at 5v, run indexer at 5 volts
 // shoot: run indexer at -5v, run flywheel at 5v
@@ -94,8 +95,9 @@ public class IndexerSubsystem extends SubsystemBase {
     return setVelocityCommand(() -> -30.0);
   }
 
+  @AutoLogOutput(key = "Indexer/Is Dipping")
   public double isDipping() {
-    if(!MathUtil.isNear(io.getSetpointRotPerSecond(), inputs.indexerAngularVelocityRotationsPerSec, 5.0) && io.getSetpointRotPerSecond()==-30){
+    if(!MathUtil.isNear(io.getSetpointRotPerSecond(), inputs.indexerAngularVelocityRotationsPerSec, 5.0)){
       return io.getSetpointRotPerSecond();
     }
     return 0.0;
