@@ -77,6 +77,7 @@ public class Robot extends LoggedRobot {
   controller.rightTrigger().whileTrue(
     Commands.sequence(
       flywheel.shoot().until(flywheel::isAtSetpoint),
+      flywheel.runAtVelocity(() -> 120).onlyIf(()->indexer.isDipping()!=0),
       Commands.parallel(
         indexer.sendtoFlywheel(),
         flywheel.shoot()

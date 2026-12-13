@@ -33,6 +33,8 @@ public class IndexerIO {
 
   }
 
+  private double velocitySetpointRotPerSecond = Double.NaN; // used for logging
+
   public IndexerIO(int INDEXER_MOTOR_ID, CANBus canbus) {
       indexerMotor = new TalonFX(INDEXER_MOTOR_ID,canbus);
       indexerMotor.getConfigurator().apply(IndexerSubsystem.getIndexerConfig());
@@ -67,10 +69,16 @@ public class IndexerIO {
   private final StatusSignal<Temperature> indexerTemp;
 
   public void setVoltage(double voltage) {
+    velocitySetpointRotPerSecond = Double.NaN;
     indexerMotor.setControl(voltageOut.withOutput(voltage));
   }
   public void setVelocitySetpoint(double velocity) {
+    velocitySetpointRotPerSecond = velocity;
     indexerMotor.setControl(voltageOut.withOutput(velocity));
+  }
+
+  public double getSetpointRotPerSecond() {
+    return velocitySetpointRotPerSecond;
   }
   public void updateInputs(IndexerIOInputs inputs) {
     BaseStatusSignal.refreshAll(
