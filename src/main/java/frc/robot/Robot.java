@@ -68,7 +68,7 @@ public class Robot extends LoggedRobot {
   // triggers
 
   // unjam
-  controller.a().whileTrue(Commands.parallel(flywheel.runAtVoltage(() -> -5.0), indexer.setVoltageCommand(() -> -5.0)));
+  controller.a().whileTrue(Commands.parallel(flywheel.runAtVoltage(() -> -5.0), indexer.setVelocityCommand(() -> -30.0)));
   // intake
   controller.leftTrigger().whileTrue(Commands.parallel( // intake
     flywheel.intake(),
