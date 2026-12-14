@@ -96,11 +96,11 @@ public class IndexerSubsystem extends SubsystemBase {
   }
 
   @AutoLogOutput(key = "Indexer/Is Dipping")
-  public double isDipping() {
+  public boolean isDipping() {
     if(!MathUtil.isNear(io.getSetpointRotPerSecond(), inputs.indexerAngularVelocityRotationsPerSec, 5.0)){
-      return io.getSetpointRotPerSecond();
+      return true;
     }
-    return 0.0;
+    return false;
   }
 
   public Command indexerSysId() {

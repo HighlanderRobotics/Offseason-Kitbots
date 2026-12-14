@@ -80,7 +80,7 @@ public class Robot extends LoggedRobot {
       Commands.parallel(
         indexer.sendtoFlywheel(),
         flywheel.runAtVelocity(() -> {
-          if (indexer.isDipping()==Double.NaN || indexer.isDipping() == 0.0) {
+          if (indexer.isDipping()) {
             return 120.0;
           } else {
             return 65.0;
