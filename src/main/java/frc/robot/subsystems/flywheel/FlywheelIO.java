@@ -52,6 +52,7 @@ public class FlywheelIO {
   private StatusSignal<Current> statorCurrent;
   private StatusSignal<Temperature> temp;
   private StatusSignal<Angle> flywheelPosition;
+  private double shots;
 
   private VoltageOut voltageOut = new VoltageOut(0.0).withEnableFOC(true); // start at 0 volts
   private MotionMagicVelocityVoltage motionMagic = new MotionMagicVelocityVoltage(0.0).withEnableFOC(true);
@@ -68,6 +69,7 @@ public class FlywheelIO {
     supplyCurrent = leader.getSupplyCurrent();
     temp = leader.getDeviceTemp();
     flywheelPosition = leader.getPosition();
+    shots = 0;
 
     BaseStatusSignal.setUpdateFrequencyForAll(50.0, velocity, voltage, statorCurrent, supplyCurrent, temp, flywheelPosition);
     leader.optimizeBusUtilization();

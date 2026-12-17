@@ -31,6 +31,7 @@ import org.littletonrobotics.junction.Logger;
 public class FlywheelSubsystem extends SubsystemBase {
   private FlywheelIO io;
   private FlywheelIOInputsAutoLogged flywheelInputs = new FlywheelIOInputsAutoLogged();
+  public Double shots;
   /** Creates a new FlywheelSubsystem. */
   public FlywheelSubsystem(CANBus canBus) {
     io = new FlywheelIO(canBus);
@@ -61,6 +62,12 @@ public class FlywheelSubsystem extends SubsystemBase {
   }
   public Command shoot() {
     return runAtVelocity(() -> 65.0);
+  }
+  public boolean isDipping(){
+    return !MathUtil.isNear(io.getSetpointRotPerSecond(), flywheelInputs.velocityRotPerSec, 5.0);
+  }
+  public double velSetpoint(){
+    return io.getSetpointRotPerSecond();
   }
   public boolean isAtSetpoint() {
     return MathUtil.isNear(io.getSetpointRotPerSecond(), flywheelInputs.velocityRotPerSec, 5.0);

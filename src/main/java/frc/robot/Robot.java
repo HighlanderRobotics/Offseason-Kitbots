@@ -79,13 +79,8 @@ public class Robot extends LoggedRobot {
       flywheel.shoot().until(flywheel::isAtSetpoint),
       Commands.parallel(
         indexer.sendtoFlywheel(),
-        flywheel.runAtVelocity(() -> {
-          if (indexer.isDipping()) {
-            return 120.0;
-          } else {
-            return 65.0;
-          }
-        })
+        flywheel.runAtVelocity(() -> 120).onlyIf(() -> indexer.isDipping()).until(() -> flywheel.isDipping()).andThen(flywheel.runAtVelocity(() -> 65),
+        flywheel.runAtVelocity(() -> 65).onlyIf(() -> (flywheel.velSetpoint() != 120)))
         // flywheel.runAtVelocity(() -> 120).onlyIf(()->indexer.isDipping()!=0),
         // flywheel.shoot()
       )

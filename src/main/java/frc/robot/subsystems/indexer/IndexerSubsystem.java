@@ -54,7 +54,6 @@ public class IndexerSubsystem extends SubsystemBase {
   }
   IndexerIO io;
   IndexerIOInputsAutoLogged inputs = new IndexerIOInputsAutoLogged();
-
   private SysIdRoutine indexerSysId = new SysIdRoutine(
     new Config(
       // null = default values
@@ -94,10 +93,9 @@ public class IndexerSubsystem extends SubsystemBase {
   public Command sendtoFlywheel() {
     return setVelocityCommand(() -> -30.0);
   }
-
   @AutoLogOutput(key = "Indexer/Is Dipping")
   public boolean isDipping() {
-    if(!MathUtil.isNear(io.getSetpointRotPerSecond(), inputs.indexerAngularVelocityRotationsPerSec, 5.0)){
+    if(!MathUtil.isNear(io.getSetpointRotPerSecond(), inputs.indexerAngularVelocityRotationsPerSec, 5.0)&&io.getSetpointRotPerSecond()>0){
       return true;
     }
     return false;
